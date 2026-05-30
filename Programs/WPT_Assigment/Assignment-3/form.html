@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" onsubmit="return validate(event)">
+        <label>First Name</label>
+        <input type="text" id="fname">
+        <br><br>
+        <label>Last Name</label>
+        <input type="text" id="lname">
+        <br><br>
+        <label>Contact NO</label>
+        <input type="text" id="phone">
+        <br><br>
+        <label>Email</label>
+        <input type="text" id="email">
+        <button type="submit">submit</button>
+        <button type="reset">reset</button>
+    </form>
+
+    <p>first name : <span id="ifname"></span></p>
+    <p>second name : <span id="ilname"></span></p>
+    <p>phone : <span id="iphone"></span></p>
+    <p>email : <span id="iemail"></span></p>
+
+    <script>
+        function validate(e){
+            e.preventDefault();
+
+            const fname = document.getElementById("fname").value;
+            const lname = document.getElementById("lname").value;
+            const phone = document.getElementById("phone").value;
+            const email = document.getElementById("email").value;
+
+            document.getElementById("ifname").innerHTML = fname;
+            document.getElementById("ilname").innerHTML = lname;
+            document.getElementById("iphone").innerHTML = phone;
+            document.getElementById("iemail").innerHTML = email;
+
+            return true;
+        }
+    </script>
+</body>
+</html>

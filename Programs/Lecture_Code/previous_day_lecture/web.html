@@ -1,0 +1,118 @@
+<html>
+    <head>
+        <title>My Web Page</title>
+        <style>
+            *{
+
+            }
+            body{
+                margin: 0;
+            }
+            #logo{
+                width: 70px;
+                height: 70px;
+                margin-left: 50px;
+            }
+            #navbar{
+                width: 100%;
+                height: 80px;
+                background: black;
+
+            }
+            #navbar-link{
+                float: right;
+                margin-top: 30px;
+                margin-right: 50px;
+            }
+
+            #navbar-link a{
+                margin-right: 30px;
+                color: aliceblue;
+                text-decoration: none;
+                font-size: 20px;
+                padding: 8px 12px ;
+                border-radius: 12px;
+                transition: background 0.3s;
+                
+            }
+             #navbar-link a:hover{
+                background-color: white;
+                color: black;
+             }
+             #intro{
+                text-align: center;
+                padding: 15px 40px;
+                margin-bottom: 30px;
+             }
+             #intro p{
+                text-align: justify;
+             }
+             #intro button{
+                padding: 10px 15px;
+                border-radius: 15px;
+                border: 0;
+                color: aliceblue;
+                background-color: aqua;
+             }
+             #description-container{
+                width: 100%;
+                height: 300px;
+                background-color: aquamarine;
+                
+
+             }
+             .description-section{
+                 width: 33.33%;
+                height: inherit;
+                float: left;
+             }
+             #section-1{
+               
+                background-color: blue;
+                
+             }
+             #section-2{
+               
+                background-color: green;
+                
+             }
+             #section-3{
+                
+                background-color: red;
+                
+             }
+        </style>
+    </head>
+    <body>
+        <nav id="navbar">
+            <img src="./images/logo.jpg" alt="" id="logo">
+            <div id="navbar-link">
+                <a href="#">Home</a>
+                <a href="#">About us</a>
+                <a href="#">Services</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div id="intro">
+                <h1>Welcome to The App</h1>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquam magnam vero veniam quidem voluptatibus nisi enim rem error eius veritatis! Nobis tempore eius ab numquam quo modi adipisci eaque mollitia?</p>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Praesentium sed atque quibusdam, fugiat deleniti earum provident dicta perspiciatis harum tempora, commodi inventore, ad id sit? Qui iste non, eum adipisci ipsam natus optio numquam eos vitae nisi odit alias sint commodi dolorem itaque voluptas quae dignissimos quisquam eligendi nulla praesentium hic provident ut perferendis? Ab nemo molestias quidem maiores commodi deserunt magni nihil repellendus, voluptas debitis eveniet consequuntur at exercitationem incidunt aspernatur odit illo, animi atque culpa beatae placeat accusamus. Consequatur vero iure officiis iusto optio facilis delectus exercitationem nesciunt.</p>
+                <button>know more</button>
+            </div>
+            <div id="description-container">
+                <div id="section-1" class="description-section">
+                    <h1>Description 1</h1>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                </div>
+                <div id="section-2" class="description-section">
+                    <h1>Description 2</h1>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                </div>
+                <div id="section-3" class="description-section">
+                    <h1>Description 3</h1>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                </div>
+            </div>
+        </nav>
+    </body>
+</html>

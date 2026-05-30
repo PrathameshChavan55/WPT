@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function  fetchData(url, callback){
+            setTimeout(() => {
+                const isError = false;
+
+                if(isError){
+                    callback("unResolved url error",null);
+                }else{
+                    const response = `Response from ${url}`; 
+                    callback(null,response);
+                }
+                
+            }, 4000);
+        }
+
+        fetchData("http://www", function(errors,response) {
+            if(errors){
+                console.error(errors);
+            }else{
+                console.log(response); 
+            }
+            
+        });
+    </script>
+</body>
+</html>
+
+<!-- Exercise 4: Modify fetchData from Exercise 3 to include error handling. 
+Requirements: 
+●  Call the callback with an error message if an error occurs; otherwise, pass the “response.” 
+●  Handle the error gracefully by logging it if it occurs.  -->

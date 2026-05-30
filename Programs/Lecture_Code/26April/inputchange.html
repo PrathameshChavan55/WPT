@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <title>my web page</title>
+    </head>
+    <body>
+        <input type="text" placeholder="Enter name" id="name-field">
+        <button onclick="getInputValue()">get input</button>
+
+        <br><br>
+
+        <input type="text" placeholder="Enter 1st Number" id="n1">
+        <br>
+        <input type="text" placeholder="enter 2nd number" id="n2">
+        <br>
+        <button onclick="add()">Add</button>
+        <h2 id="result"></h2>
+
+        <script>
+            function getInputValue(){
+                const nameField = document.getElementById('name-field');
+                const name = nameField.value;
+                console.log(name);
+            }
+
+            function add(){
+                const n1 = parseFloat(document.getElementById('n1').value);
+                const n2 = parseFloat(document.getElementById('n2').value);
+                const result = document.getElementById('result');
+
+                const sum = n1 + n2;
+                result.textContent = "Sum is "+ sum;
+            }
+        </script>
+    </body>
+</html>

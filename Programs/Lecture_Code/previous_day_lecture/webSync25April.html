@@ -1,0 +1,65 @@
+<html>
+    <head>
+        <title>My Web Pge</title>
+    </head>
+    <body>
+        <script>
+
+
+            /*
+            //asynchronous programming using setTimeout() method
+            //3 task is know not deppndent on each other but we want to execute them in a specific order
+            setTimeout(()=>{
+                var a = 3;
+                var b = 4;
+                var sum = a + b;
+                console.log("Sum is "+sum);  //7
+            },1500);
+
+            setTimeout(()=>{
+                var num = 5;
+                var fact = 1;
+                for(let i=1; i<=num; i++){
+                    fact *= i;
+                }
+                console.log("fact is "+fact);  //120
+            },2000);
+
+            setTimeout(()=>{
+                var num = 8;
+                var square = num * num;
+                console.log("Square is "+square);  //64
+            },1000);
+            */
+
+            
+
+            //chaining of setTimeout() method - to execute the tasks in a specific order
+            // that make synchronous code look like synchronous code
+            setTimeout(()=>{
+                var a = 3;
+                var b = 4;
+                var sum = a + b;
+                console.log("Sum is "+sum);  //7
+                setTimeout(()=>{
+                    // var num = 5;
+                    var fact = 1;
+                    for(let i=1; i<=sum; i++){
+                        fact *= i;
+                    }
+                    console.log("fact is "+fact);  //120
+
+                    setTimeout(()=>{
+                        var num = 8;
+                        var square = num * num;
+                        console.log("Square is "+square);  //64
+                    },1000);
+                },2000);
+            },1500);
+
+
+
+
+        </script>
+    </body>
+</html>

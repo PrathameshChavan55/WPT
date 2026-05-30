@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+
+    
+    <script>
+        const taxRate = 0.10;
+
+        var currency = "INR";
+
+        function cartTotal(){
+            let cart=[
+                {item:"laptop", price:3000},
+                {item:"mobile", price:500},
+                {item:"ps5", price:7000},
+            ];
+
+            let totalAmount=0;
+
+            for(let element of cart){
+                console.log(`${element.item}: ${element.price}`);
+                totalAmount +=element.price;
+            }
+
+            const taxAmount = totalAmount * taxRate;
+            const grandTotal = totalAmount + taxAmount;
+
+            console.log(`Total Amount: ${totalAmount} ${currency}`);
+            console.log(`Tax Amount (${taxRate * 100}%): ${taxAmount.toFixed(2)} ${currency}`);
+            console.log(`Grand Total: ${grandTotal.toFixed(2)} ${currency}`);
+
+        }
+
+        cartTotal();
+    </script>
+</body>
+</html>

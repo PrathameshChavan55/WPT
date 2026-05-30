@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WPT Assignment - Question 4</title>
+    <style>
+        .text-highlight {
+            color: #2e7d32;
+            font-size: 1.1em;
+            transition: all 0.3s ease; 
+        }
+        
+        #trigger-link {
+            color: blue;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <p id="main-paragraph">
+        The <strong>Aventador</strong> is a legendary <strong>V12</strong> engine 
+        beast made by <strong>Lamborghini</strong> in Italy.
+    </p>
+
+    <p>
+        <span id="trigger-link">
+            [On mouse over here bold words of the paragraph above will be highlighted]
+        </span>
+    </p>
+
+    <script>
+        const trigger = document.getElementById('trigger-link');
+        const paragraph = document.getElementById('main-paragraph');
+        
+        function activateHighlight() {
+            const boldWords = paragraph.getElementsByTagName('strong');
+            
+            for (let word of boldWords) {
+                word.classList.add('text-highlight');
+            }
+        }
+
+        function deactivateHighlight() {
+            const boldWords = paragraph.getElementsByTagName('strong');
+            
+            for (let word of boldWords) {
+                word.classList.remove('text-highlight');
+            }
+        }
+
+        trigger.addEventListener('mouseover', activateHighlight);
+        trigger.addEventListener('mouseout', deactivateHighlight);
+    </script>
+
+</body>
+</html>

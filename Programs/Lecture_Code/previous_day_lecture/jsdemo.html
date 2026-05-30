@@ -1,0 +1,164 @@
+<html>
+    <head>
+        <title>Web Page</title>
+        
+    </head>
+    <body>
+        <script>
+            document.write("Hello World");
+            console.log("This is a message in the console");
+            // window.alert("This is an alert box");
+            // alert("This is another alert box");  //we can also use alert without window keyword
+            
+            a=5;
+            console.log("value of a = "+a);
+            console.log("Type of a = "+typeof(a));
+
+            a=7;
+            console.log("value of a = "+a);
+            console.log("Type of a = "+typeof(a));
+
+            a="hello";
+            console.log("value of a = "+a);
+            
+            console.log("Type of a = "+typeof(a));  //to check the type of variable a
+
+            a=5;
+            b=10;
+            c=a+b;
+            // sum of 5 and 10 is 15 "hello" 'hello' are string
+            console.log("Sum of "+a+" and "+b+" is "+c);
+
+            console.log(`Sum of ${a} and ${b} is ${c}`);  //we can also do the addition inside the console.log statement
+
+
+            a=5;
+            b=5.0;
+            console.log(a == b);    //true because == checks for value only
+            console.log(a === b);  //true because === checks for both value and type both are number
+
+            c="5";
+            console.log(a == c);    //true because == checks for value only
+            console.log(a === c);  //false because === checks for both value and type
+
+            console.log("5" + 5);   //55 cocat because of one of them is string only when +
+            console.log("5" - 5);   //0 because - operator converts string to number
+
+            a=5;
+            b=8;
+            c= a>b ? a : b;   //ternary operator
+            console.log("Greater number is "+c);
+
+
+            if(a>b){
+                console.log("a is greater than b");
+            }
+            else if(a<b){
+                console.log("b is greater than a");
+            }
+            else{
+                console.log("a and b are equal");
+            }
+
+
+            document.write("<br>");
+            for(i=0;i<5;i++){
+               document.write("*");
+            }
+            document.write("<br>");  //to move to the next line
+            
+            for(j=0;j<5;j++){
+                document.write("*");
+            }
+
+
+            document.write("<br><br>");
+            for(i=0;i<5;i++){
+                for(j=0;j<5;j++){
+                    document.write("*");
+                }
+                document.write("<br>");  //to move to the next line after each row
+            }
+                
+
+            a =[1,2,"prathamesh",4,5, true, 6.9];   //array can store different types of data
+            
+            console.log(a);
+            console.log("first index : "+a[0]);   //1
+            console.log("length of array = "+a.length);   //7
+
+
+
+            console.log("by normal for loop");   //1
+            for(i=0;i<a.length;i++){
+                console.log(a[i]);
+            }
+            console.log("by normal for of loop"); 
+            for(let element of a){   //for of loop
+                console.log(element);
+            }
+            
+
+            console.log("by normal foreach in loop"); 
+            for(let element in a){   //for in loop gives index of the array
+                console.log(element);
+            }
+
+            b = [1,2,3,4,5];
+            console.log("for each element in array b");
+            b.forEach(element => {
+                console.log(element);
+            });
+
+            for( item in b){
+                console.log(item);   //gives index of the array
+            }
+
+
+            arr =[[1,2,3],[4,5],[7,8,9,10]];
+            console.log(arr);
+            console.log(arr.length);
+            console.log(arr[0]);   //[1,2,3]
+            console.log(arr[0][0]);   //1
+            console.log(arr[0].length);
+            console.log(arr[1].length);   //1
+
+            for(i=0;i<arr.length;i++){
+                for(j=0;j<arr[i].length;j++){
+                    console.log(arr[i][j]);
+                }
+            }
+
+            for(item of arr){
+                for(element of item){
+                    console.log(element);
+                }
+            }
+
+
+
+            //Json - JavaScript Object Notation
+            obj = {
+                id:101,
+                name : "prathamesh",
+                age : 21,
+                isStudent : true,
+                subjects : ["maths","physics","chemistry"],
+                address : {
+                    city : "pune",
+                    state : "maharashtra"
+                }
+            }
+
+            console.log(obj);
+            console.log(obj.name);   //prathamesh
+            console.log(obj.subjects[1]);   //physics   
+            console.log(obj.subjects);      //["maths","physics","chemistry"]
+            console.log(obj["name"]);   //prathamesh
+            // console.log(obj[2]);   //it will give undefined because we cannot access the object properties by index like array
+
+            console.log(obj.name, obj["name"]);   //prathamesh prathamesh");
+                
+        </script>
+    </body>
+</html>

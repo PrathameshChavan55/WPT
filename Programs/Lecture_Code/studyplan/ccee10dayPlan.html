@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDAC CCEE 10-Day Exam Mastery Infographic</title>
+    
+    <!-- Color Palette Selected: "Energetic & Playful" (#1E3A8A, #F97316, #06B6D4, #FBBF24, #D946EF) -->
+    <!-- Plan Summary: A 10-day intensive, blended-learning syllabus for CDAC CCEE exam preparation. It alternates between highly complex logical subjects (CPP/ADS/OOPJ) and application-heavy subjects (WPT/DBT) to optimize cognitive load and retention over 10 days. -->
+    <!-- Visualization Choices: 
+         1. Radar Chart -> Goal: Compare -> Justification: Ideal for comparing multivariate complexity metrics across the 5 modules. Built with Chart.js Canvas (NO SVG).
+         2. Area/Line Chart -> Goal: Change -> Justification: Shows the cognitive load and study intensity over the 10-day timeline. Built with Chart.js Canvas (NO SVG).
+         CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(90deg, #1E3A8A, #D946EF);
+        }
+
+        .timeline-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .timeline-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased pb-12">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">CDAC <span class="text-orange-500">CCEE</span> Planner</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-slate-500">
+                <a href="#analysis" class="hover:text-cyan-500 transition-colors">Complexity Analysis</a>
+                <a href="#timetable" class="hover:text-orange-500 transition-colors">10-Day Timetable</a>
+                <a href="#syllabus" class="hover:text-fuchsia-500 transition-colors">Consolidated Syllabus</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-16">
+
+        <section class="text-center max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 gradient-text tracking-tight">10-Day Intensive Blueprint</h2>
+            <p class="text-lg text-slate-600 leading-relaxed">
+                We have analyzed the 5 core modules (WPT, ADS, CPP, OOPJ, DBT) and extracted the pure syllabus pointers. To maximize CCEE performance, the curriculum is mapped over 10 days, balancing high-complexity data structures and object-oriented logic with web technologies and database management.
+            </p>
+        </section>
+
+        <section id="analysis" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+            <div>
+                <h3 class="text-2xl font-bold mb-4 text-slate-800 border-l-4 border-blue-800 pl-3">Module Complexity Matrix</h3>
+                <p class="text-slate-600 mb-6">
+                    Understanding the weight and difficulty of each subject is crucial. Object-Oriented paradigms (CPP & Java) along with Algorithms (ADS) pose the highest logical complexity. Web Tech (WPT) and Databases (DBT) require higher practical application memory. This radar chart visualizes the cognitive demands of each domain to justify our blended 10-day approach.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <span class="block text-2xl font-black text-blue-800">5</span>
+                        <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Core Subjects</span>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                        <span class="block text-2xl font-black text-orange-600">10</span>
+                        <span class="text-xs font-semibold text-orange-500 uppercase tracking-wider">Days to Master</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </section>
+
+        <section id="timetable">
+            <div class="mb-10 text-center">
+                <h3 class="text-3xl font-bold text-slate-800 mb-3">The 10-Day Timetable</h3>
+                <p class="text-slate-600 max-w-2xl mx-auto">A strategic daily breakdown alternating between heavy logical programming and applied technology paradigms to prevent cognitive fatigue.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6">
+                
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-blue-800 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">Day 1</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Foundations I</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">CPP:</span> Program Structure, Tokens, Operators, Control Flow, Static/Const members</li>
+                        <li><span class="font-semibold text-slate-800">DBT:</span> DBMS Types, RDBMS Concepts, Data Models, SQL Basics (DDL, DML)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-orange-500 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full">Day 2</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Core OOP & Queries</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">CPP:</span> Classes, Objects, Inheritance, Virtual Functions, Abstract Classes</li>
+                        <li><span class="font-semibold text-slate-800">DBT:</span> SQL Joins, Subqueries, Normalization (1NF to 3NF)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-cyan-500 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-cyan-100 text-cyan-700 text-xs font-bold rounded-full">Day 3</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Advanced DB & Java Intro</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">DBT:</span> PL/SQL, Procedures, Cursors, Triggers, Error Handling</li>
+                        <li><span class="font-semibold text-slate-800">OOPJ:</span> JVM, Data Types, Arrays, Class Structures, Modifiers</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-amber-400 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Day 4</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Java Logic & Basic DS</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">OOPJ:</span> Inheritance, Polymorphism, Interfaces, Packages, Exception Handling</li>
+                        <li><span class="font-semibold text-slate-800">ADS:</span> Complexity Analysis, Arrays, Linked Lists (Singly/Doubly/Circular)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-fuchsia-500 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 text-xs font-bold rounded-full">Day 5</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Collections & Core DS</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">OOPJ:</span> Collections Framework (List, Set, Map), Generics</li>
+                        <li><span class="font-semibold text-slate-800">ADS:</span> Stacks, Queues (Circular/Priority), Tree Terminology, BST</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-fuchsia-500 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 text-xs font-bold rounded-full">Day 6</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Concurrency & Graphs</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">OOPJ:</span> Multithreading, Synchronization, Deadlocks, Java 8 Streams API</li>
+                        <li><span class="font-semibold text-slate-800">ADS:</span> AVL Trees, Graph Traversals (BFS, DFS), Spanning Trees</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-amber-400 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Day 7</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Algorithms & Adv CPP</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">ADS:</span> Sorting (Quick, Merge, Heap), Divide & Conquer, Greedy, DP</li>
+                        <li><span class="font-semibold text-slate-800">CPP:</span> File Handling, Templates, STL, Exception Handling in C++</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-cyan-500 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-cyan-100 text-cyan-700 text-xs font-bold rounded-full">Day 8</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Web Tech Beginnings</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">WPT:</span> HTML Basics, Forms, CSS Grid/Flexbox, JS Basics, DOM Manipulation</li>
+                        <li><span class="font-semibold text-slate-800">WPT:</span> Events, Object/Arrays in JS, ES6 Features</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-orange-500 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full">Day 9</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">React & Modern DBs</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">WPT:</span> React State, Props, Lifecycle Methods, Conditional Rendering</li>
+                        <li><span class="font-semibold text-slate-800">DBT:</span> NoSQL Concepts, MongoDB Collections, BSON, CRUD Operations</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-card bg-white rounded-xl shadow-sm border-t-4 border-blue-800 p-5 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">Day 10</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Advanced React & Review</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 flex-grow list-disc pl-4">
+                        <li><span class="font-semibold text-slate-800">WPT:</span> React Error Boundaries, Hooks, React-Redux (Actions, Reducers, Stores)</li>
+                        <li><span class="font-semibold text-slate-800">ALL:</span> Consolidation, Mock Tests, Full Flow Review</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+            <h3 class="text-2xl font-bold mb-4 text-slate-800 border-l-4 border-fuchsia-500 pl-3">Study Intensity Curve</h3>
+            <p class="text-slate-600 mb-6 max-w-3xl">
+                This area chart models the required daily intensity. Notice the peak between days 4 to 7 where the heavy Data Structures and Algorithms merge with multithreaded Java logic. The load tapers slightly towards modern web frameworks to allow for syntactic absorption.
+            </p>
+            <div class="chart-container">
+                <canvas id="intensityChart"></canvas>
+            </div>
+        </section>
+
+        <section id="syllabus">
+            <div class="mb-10">
+                <h3 class="text-3xl font-bold text-slate-800 mb-3 border-b-2 border-slate-200 pb-2">Extracted Syllabus Catalog (All 5 Modules)</h3>
+                <p class="text-slate-600">The pure, unfiltered topics extracted straight from the source curricula, categorized by subject.</p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 text-cyan-700">1. Web Programming Technologies (WPT)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-700">
+                        <p><strong>HTML & CSS:</strong> Basics, Web page structure, Media, Tables, Forms, Layout, Selectors, Backgrounds, Box Model, Text styling, Flexbox, Grid Layouts.</p>
+                        <p><strong>JavaScript:</strong> Basic Syntax, Variables, Control Flow, DOM Trees, Elements manipulation, Event Handlers, Input verification.</p>
+                        <p><strong>Advanced JS:</strong> Objects, Arrays, Array iteration (map, reduce, filter), OOP in JS, Classes, Callbacks, Promises, Async/Await.</p>
+                        <p><strong>React:</strong> State, Lifecycle, Props, Context, Event handling, Conditional rendering, Lists and Keys, Forms, Lifting state up, Error Boundaries.</p>
+                        <p><strong>React-Redux:</strong> Actions, Reducers, Stores, Usage with React.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 text-amber-600">2. Algorithms and Data Structures (ADS)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-700">
+                        <p><strong>Foundations:</strong> Problem Solving, Complexity Analysis (Asymptotic, Space, Time).</p>
+                        <p><strong>Linear Data Structures:</strong> Arrays, Linked List (Singly, Doubly, Circular), Stack (Array/Linked list implementation, Infix/Postfix), Queue (Linear, Circular, Priority).</p>
+                        <p><strong>Non-Linear Data Structures:</strong> Trees, Binary Search Tree, AVL Tree, Graph representation (Matrix/List), BFS, DFS, Spanning Trees (Prim's, Kruskal's).</p>
+                        <p><strong>Algorithms:</strong> Searching, Sorting (Bubble, Insertion, Selection, Heap, Quick, Merge).</p>
+                        <p><strong>Algorithm Design Techniques:</strong> Divide and Conquer, Greedy, Dynamic Programming, Brute force, Backtracking, Branch-and-bound.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 text-blue-800">3. C++ Programming (CPP)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-700">
+                        <p><strong>Basics:</strong> Program structure, Tokens, Operators, Type casting, Reference Variables, Functions, Inline, Default arguments.</p>
+                        <p><strong>OOP Core:</strong> Classes, Objects, Access Specifiers, Constructors, Destructors, Static & Const Members, Friend functions/classes.</p>
+                        <p><strong>Advanced OOP:</strong> Operator Overloading, Inheritance (Types, Constructor invocation, Diamond problem), Run-Time Polymorphism, Virtual/Pure Virtual Functions, Abstract classes.</p>
+                        <p><strong>System & Data:</strong> Exception handling (throw, catch), Console I/O, File Handling (Read/Write), Function/Class Templates.</p>
+                        <p><strong>Libraries:</strong> Standard Template Library (STL - Stack, Vector, Queue, Map), RTTI.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 text-orange-600">4. Object Oriented Programming with Java (OOPJ)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-700">
+                        <p><strong>Java Fundamentals:</strong> JVM Architecture, Primitive types, Flow Control, Arrays (1D/Multi), Variable arguments.</p>
+                        <p><strong>OOP Concepts:</strong> Classes, Methods, Constructors, Static variables/blocks, Access modifiers, Garbage Collection, Inheritance, Abstract classes, Interfaces, Packages.</p>
+                        <p><strong>Exception & Data:</strong> Exception handling (try/catch/finally, custom exceptions), Generics, Reflection API.</p>
+                        <p><strong>Collections Framework:</strong> List, Set, Queue, Map collections, Concurrent collections, Java 8 stream API (Map, Reduce, Count, Sort).</p>
+                        <p><strong>Multithreading:</strong> Thread class, Runnable, Thread lifecycle, Synchronization, Deadlocks, Wait/Notify, Producer/Consumer problem.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 text-fuchsia-700">5. Database Technologies (DBT)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-700">
+                        <p><strong>RDBMS Basics:</strong> ER Model, Entity, Attributes, Keys, ER Diagrams, Relational Models, Normalization (1NF, 2NF, 3NF).</p>
+                        <p><strong>SQL:</strong> DDL, DML, DQL, Constraints, Built-in functions, Date/Time formatting, Joins, Subqueries, Grouping, Having.</p>
+                        <p><strong>Advanced Database Logic:</strong> View, Index, Stored Procedures, Functions, Conditional Constructs, Loops, Cursors, Triggers (Before/After), Exception Handling in Stored Procedures.</p>
+                        <p><strong>NoSQL & MongoDB:</strong> Structured vs Unstructured data, CAP Theorem, MongoDB features, Documents, Collections, JSON/BSON.</p>
+                        <p><strong>MongoDB Operations:</strong> CRUD Operations, UPSERT, Operators, Sorting, Indexing.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-12 text-sm">
+        <p>&copy; 2026 Prepared for CDAC CCEE Examination Candidates.</p>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (let word of words) {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine.trim() !== '') lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            }
+            if (currentLine.trim() !== '') lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonTooltipPlugin = {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        window.onload = function() {
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#64748B';
+
+            const rawRadarLabels = ['Object Oriented Java', 'Algorithms & Data Structs', 'C++ Programming', 'Web Programming Tech', 'Database Technologies'];
+            const processedRadarLabels = rawRadarLabels.map(wrapLabel);
+
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: processedRadarLabels,
+                    datasets: [{
+                        label: 'Logical Complexity',
+                        data: [8, 9, 8, 5, 4],
+                        backgroundColor: 'rgba(30, 58, 138, 0.2)',
+                        borderColor: '#1E3A8A',
+                        pointBackgroundColor: '#1E3A8A',
+                        borderWidth: 2,
+                    }, {
+                        label: 'Application & Syntax Memory',
+                        data: [6, 4, 5, 9, 8],
+                        backgroundColor: 'rgba(217, 70, 239, 0.2)',
+                        borderColor: '#D946EF',
+                        pointBackgroundColor: '#D946EF',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.05)' },
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            pointLabels: {
+                                font: { size: 12, weight: '600' },
+                                color: '#334155'
+                            },
+                            ticks: { display: false, min: 0, max: 10 }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        ...commonTooltipPlugin
+                    }
+                }
+            });
+
+            const rawLineLabels = ['Day 1 (Foundations)', 'Day 2 (Core OOP/SQL)', 'Day 3 (Adv DB/Java Intro)', 'Day 4 (Java Logic/Basic DS)', 'Day 5 (Collections/DS)', 'Day 6 (Concurrency/Graphs)', 'Day 7 (Algorithms/Adv CPP)', 'Day 8 (WPT Basics)', 'Day 9 (React/NoSQL)', 'Day 10 (Redux/Review)'];
+            const processedLineLabels = rawLineLabels.map(wrapLabel);
+
+            const intensityCtx = document.getElementById('intensityChart').getContext('2d');
+            
+            const gradient = intensityCtx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(249, 115, 22, 0.5)');
+            gradient.addColorStop(1, 'rgba(249, 115, 22, 0.0)');
+
+            new Chart(intensityCtx, {
+                type: 'line',
+                data: {
+                    labels: processedLineLabels,
+                    datasets: [{
+                        label: 'Cognitive Load Intensity',
+                        data: [4, 6, 6, 8, 9, 10, 9, 5, 7, 6],
+                        backgroundColor: gradient,
+                        borderColor: '#F97316',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#F97316',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 11,
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            title: { display: true, text: 'Intensity Score (1-10)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        ...commonTooltipPlugin
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>

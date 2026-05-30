@@ -1,0 +1,87 @@
+<html>
+    <head>
+        <title>JavaScript Demo</title>
+    </head>
+    <body>
+        <h1>JavaScript Demo</h1>
+
+        <script>
+           a=5;
+           function show(){
+            console.log("Value of a inside function = "+a);
+           }
+            show();  //5 because a is global variable
+            console.log("Value of a inside function = "+a);
+
+            function test(){
+                a=10;  //this will change the value of global variable a
+                console.log("Value of a inside function = "+a);
+            }
+            test();  //10
+            console.log("Value of a inside function = "+a);  //10 because a is global variable
+       
+            var x=5;  //var is function scoped
+            function test2(){
+                var x=10;  //this will not change the value of global variable x because var is function scoped
+                console.log("Value of x inside function = "+x);
+            }
+            test2();  //10
+            console.log("Value of x = "+x);
+
+            function test3(){
+                var y=15;  //this variable is local to the function test3
+                console.log("Value of y inside function = "+y);
+            }
+            test3();  //15
+            // console.log("Value of y = "+y);  //error because y is not defined outside the function test3
+       
+
+            let z=20;  //let is block scoped
+            if(true){
+                let z=25;  //this will not change the value of global variable z because let is block scoped
+                console.log("Value of z inside block = "+z);
+            }
+            console.log("Value of z = "+z);  //20
+
+            function test4(){
+                if(true){
+                    let w=25;  //this variable is local to the block inside the function test
+                    console.log("Value of w inside function = "+w);
+                }
+                    let w=30;  //this variable is local to the function test4
+                    console.log("Value of w inside function = "+w);
+            }
+            test4();  //25 and 30
+            // console.log("Value of w = "+w);  //error because w is not defined outside the function test4
+       
+
+            let mydata ={
+                name:"John",
+                age:30,
+                city:"New York"
+            }   //sturctured data type
+
+            const{name,age,city} = mydata;  //destructuring assignment and we use const beacuse api will not change
+
+            console.log("Name: "+name);
+            console.log("Age: "+age);
+            console.log("City: "+city);
+
+
+            let myData2 =[
+                {name:"Alice",age:25},
+                {name:"Bob",age:28},
+                {name:"Charlie",age:32}
+            ];
+
+            const[l,m,n] = myData2;  //destructuring assignment and we use const beacuse api will not change
+            console.log(l,m,n);
+
+            const{name:name1,age:age1} = l;  //destructuring assignment and we use const beacuse api will not change
+            console.log("Name: "+name1);
+            console.log("Age: "+age1);
+
+
+       </script>
+    </body>
+</html>

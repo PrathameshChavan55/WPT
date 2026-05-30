@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <title>Form demo</title>
+        <style>
+            *{
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            #head1
+            {
+                color: red;
+            }
+            #head2
+            {
+                color: green;
+            }
+            .red-font
+            {
+                color: red;
+            }
+            #yellow-font
+            {
+                color: yellow;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Hello World</h1>
+        <h1 id="head1">Hello World, red</h1>
+        <h1 id="head2">Hello World, green</h1>
+
+        <br><br>
+        <h1>hello</h1>
+        <h1 class="red-font" id="yellow-font">world</h1>        // id has higher priority than class
+        <p>para 1</p>
+        <p>para 2</p>
+        <p class="red-font">para 3</p>
+        <span>span 1</span>
+        <span>span 2</span>
+        <span class="red-font">span 3</span>
+        <!-- 
+            2nd h1
+            3rd para
+            3rd span
+            to be in red color
+        -->
+    </body>
+</html>

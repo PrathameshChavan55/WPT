@@ -1,0 +1,71 @@
+<html>
+    <head>
+        <title>
+            my web page
+        </title>
+        <style>
+            span{
+                color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <form action="https://www.google.com" onsubmit="return validate()">
+            <input type="text" placeholder="Enter name" id="name-field">
+            <span id="name-error"></span>
+            <br><br>
+            <input type="password" placeholder="Enter Password" id="passwor-field">
+            <span id="password-error"></span>
+            <br><br>
+            <input type="password" placeholder="Confirm Password" id="confirm-password-field">
+            <span id="confirm-password-error"></span>
+            <br><br>
+            <input type="text" placeholder="Enter phone" id="phone-field">
+            <br><br>
+            <input type="checkbox" id="term-cb"><label for="term-cb">I agree to the terms and conditions</label>
+            <span id="terms-error"></span>
+            <br><br>
+            <button type="submit">Register</button>
+        </form>
+
+        <script>
+            function validate(){
+
+                const name = document.getElementById('name-field').value;
+                const password = document.getElementById('passwor-field').value;
+                const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/;
+                const confirmPassword = document.getElementById('confirm-password-field').value;
+                const termsChecked = document.getElementById('term-cb').checked;
+                let isVaild = true;
+
+                // if(name === "") {
+                if(name.length === 0) {
+                    document.getElementById('name-error').innerHTML = "Name is required";
+                    isVaild = false;
+                }
+                if(password.length === 0){
+                    document.getElementById('password-error').innerHTML = "Password is required";
+                    isVaild = false;
+                }else if(!passwordRegex.test(password)){
+                    document.getElementById('password-error').innerHTML = "password should have 8 to 12 characters and should contain at least one uppercase letter, one lowercase letter, and one number";
+                    isVaild = false;
+                }
+
+                if(confirmPassword.length === 0){
+                    document.getElementById('confirm-password-error').innerHTML = "Confirm password is required";
+                    isVaild = false;
+                }else if(password !== confirmPassword){
+                    document.getElementById('confirm-password-error').innerHTML = "Password and confirm password should be same";
+                    isVaild = false;
+                }
+                if(!termsChecked){
+                    document.getElementById('terms-error').innerHTML = "Please agree to the terms and conditions";
+                    isVaild = false;
+                }
+
+
+                return isVaild;   //preventing the form from submitting
+            }
+        </script>
+    </body>
+</html>

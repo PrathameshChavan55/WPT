@@ -1,0 +1,157 @@
+<html>
+    <head>
+        <title>My Web Pge</title>
+    </head>
+    <body>
+        <script>
+            /*
+            const name = "John";            
+            const age = 30;
+
+            let obj ={                  //professional way to create an object
+                name,
+                age
+            }
+            
+            console.log(obj);  //{name: "John", age: 30}
+
+
+
+            let obj1 ={
+                id:101, 
+                name:"John",
+            }
+
+            let obj2 ={
+                id:402,                 //this will overwrite the id property of obj1 because both objects have the same property name id
+               email:"john@gmail.com",
+                phone:1234567890
+            }
+
+            //merging two objects obj1 and obj2
+            //using array of objects
+            console.log("using array of objects");
+            let obj3 = [obj1,obj2];  //this will create an array of objects obj1 and obj2
+            console.log(obj3);  //[{id: 101, name: "John"}, {email: "
+
+            //using Object.assign() method
+            console.log("using Object.assign() method");
+            let Obj4 = Object.assign({},obj1,obj2);  //this will merge the two objects obj1 and obj2
+            console.log(Obj4);  //{id: 101, name: "John", email: "
+
+            //using spread operator
+            console.log("using spread operator");
+            let mergedObj = {...obj1,...obj2};  //this will merge the two objects obj1 and obj2
+            console.log(mergedObj);  //{id: 101, name: "John", email: "
+
+
+
+
+            //function expression
+
+            let obj5 = function show(){
+                console.log("This is a function expression");
+            }
+
+            console.log(obj5);  //function show(){console.log("This is a function expression");}
+            console.log(obj5());  //This is a function expression
+            
+
+
+            //callback function
+            //function as an argument to another function also known as callback function
+            function demo(arg){
+                console.log("inside demo function");
+                console.log(arg);
+                arg();  //this will call the function passed as an argument
+            }
+
+            // demo("hello");  //function show(){console.log("This is a function expression");}
+        
+             function show(){
+                console.log("inside show function ");
+            }
+
+            demo(show)
+            // demo(show());  //inside show function  and inside demo function undefined because show() does not return anything
+
+
+
+            // named function as an argument to another function
+            demo(function show(){
+                console.log("This is a named function passed as an argument to demo function");
+            })
+
+            // anonymous function as an argument to another function
+            demo(function(){
+                console.log("This is an anonymous function passed as an argument to demo function");
+            })
+
+            //arrow function as an argument to another function
+            const sum = (a,b) => a+b;  //arrow function
+            console.log(sum(5,10));  //15
+
+            const incement = a => a+1;  //arrow function with one parameter
+            console.log(incement(5));  //6
+            */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            /*
+            //forEach method array method to iterate over an array and perform a function on each element of the array
+            const myData = [1,2,3,4,5];
+            myData.forEach(function(value,index){
+                console.log("Value: "+value+" Index: "+index);
+            })
+
+            const evenArray=[];
+
+            myData.forEach((value,index) => console.log("Value: "+value+" Index: "+index));  //using arrow function 
+
+            myData.forEach((value,index) => {
+                if(value%2 === 0){
+                    console.log(value)
+                    evenArray.push(value);
+
+                }
+            });  //using arrow function with one parameter
+
+            console.log(evenArray);  //[2, 4]
+
+            //all filtering and mapping methods return a new array without modifying the original array
+            //we can use opertion on array without modifying the original array using filter, map and reduce methods called functional programming
+            const evenArray2 = myData.filter((value) => value%2 === 0); 
+            console.log(evenArray2);  //[2, 4]
+
+           const evenArray1= myData.filter((value)=> value%2 === 0).forEach(value => console.log(value));  //using filter method to filter even numbers and then using forEach method to print the even numbers
+            // console.log(evenArray1);  //undefined because forEach method does not return anything
+
+
+            const newArray = myData.map(value => value*2);  //using map method to create a new array with the values of the original array multiplied by 2
+            console.log(newArray);  //[2, 4, 6, 8, 10]
+
+            //reduce method to reduce the array to a single value
+            const newArray1 = myData.reduce((accumulator, value) => accumulator + value, 0);  //using reduce method to reduce the array to a single value
+            console.log(newArray1);  //15
+
+            */
+
+            setTimeout(()=> console.log("This is a delayed message"), 2000);  //this will print the message after 2 seconds
+            console.log("This is an immediate message");  //this will print the message immediately
+
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,50 @@
+*{
+    font-family: 'Courier New', Courier, monospace;
+}
+body{
+    background: linear-gradient(45deg,#673AB7, #F44336);
+}
+#container{
+    width: 450;
+    height: 450px;
+    background-color: antiquewhite;
+    text-align: center;
+    margin: 100px auto;
+    border-radius: 20px;
+}
+#container h1{
+    padding-top: 30px;
+}
+.form-control{
+    margin-bottom: 30px;
+}
+.form-control input{
+    padding-top: 15px;
+    padding-bottom: 15px;
+    width: 65%;
+    border: 0;
+    border-bottom-width: 2px;
+    border-bottom-style: solid ;
+    border-bottom-color: #bdbdbd;
+    outline: 0;
+}
+.form-control button{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 28%;
+    background:white;
+    border-radius: 15px;
+    border-color: #673AB7;
+    border-width: 1;
+    border-style: solid;
+    color:  #673AB7;
+    cursor: pointer;
+    transition: background 1s;
+}
+.form-control button:hover{
+     background:  #673AB7;
+     color: white;
+}
+a{
+    text-decoration: none;
+}

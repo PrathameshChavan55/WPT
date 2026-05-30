@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <title>my Web Page</title>
+        <style>
+            #container{
+                width: 100%;
+                height: 300px;
+                background-color: aquamarine;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="my-heading">hello world</h1>
+        <button onclick="getContent()">Click</button>       
+        
+        <div id="container">
+
+        </div>
+
+        <button onclick="addNewPara()">Add new para</button>
+
+        <button onclick="removeh1()">remove h1</button>
+        
+        <script>
+            function getContent(){
+                const obj = document.getElementById('my-heading');
+                console.log(obj);
+                console.log(obj.innerText);
+                console.log(obj.innerHTML);
+            }
+            const obj = document.getElementById('my-heading');
+            console.log(obj);
+            console.log(obj.innerText);
+            console.log(obj.innerHTML);
+
+            obj.style.color = 'red';   //changing the color of the text to red
+            document.getElementById('container').style.backgroundColor = 'yellow';   //changing the background color of the container to yellow
+       
+            function addNewPara(){
+                const newPara = document.createElement('p');  //creating a new paragraph element
+                newPara.innerText = 'This is a new paragraph';  //setting the text of the new paragraph
+                document.getElementById('container').appendChild(newPara);  //appending the new paragraph to the container
+            }
+            
+            function removeh1(){
+                const h1 = document.getElementById('my-heading');
+                h1.remove();  //removing the h1 element
+            }
+       
+       
+       
+       
+       
+       
+       
+       </script>
+    </body>
+</html>

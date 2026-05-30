@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>my web page</title>
+    </head>
+    <body>
+        <input type="password" placeholder="Enter password" id="password-field">
+        <input type="button" value="show" onclick="ToggleEvent()" id="toggle-btn">
+        <script>
+            function ToggleEvent(){
+                const passwordField = document.getElementById('password-field');
+                const toggleBtn = document.getElementById('toggle-btn');
+                if(passwordField.type === 'password'){
+                    passwordField.type = 'text';
+                    toggleBtn.value = 'hide';
+                }else{
+                    passwordField.type = 'password';
+                    toggleBtn.value = 'show';
+                }
+            }
+        </script>
+    </body>
+</html>

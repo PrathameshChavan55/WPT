@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bootstrap demo</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+        <style>
+            .location-section{
+                padding-top: 40px;
+            }
+            #city-error{
+                color: red;
+            }
+        </style>    
+    </head>
+  <body>
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-4">
+                <div class="alert alert-primary">
+                    <h3>Weather application</h3>
+                </div>
+                <div class="mb-3">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="city">
+                    <span id="city-error"></span>
+                </div>
+                <button class="btn btn-success" onclick="fatchWeather()">Fetch Weather</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 location-section">
+                <h4 id="city-name"></h4>
+                <h4 id="state"></h4>
+                <h4 class="mt-4" id="date-time"><h4>
+            </div>
+            <div class="col-lg-4">
+                <img id="weather-condition-image" src="" alt="">
+                <h4 id="weather-condition-text"></h4>
+                <h4 id="temp"></h4>
+                <h4 id="wind-speed"></h4>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+
+        function dataformate(input){
+            
+
+                // 1. Parse the date. Replacing the space with 'T' ensures it parses 
+                // reliably across all browsers as an ISO-8601 string.
+                const date = new Date(input.replace(' ', 'T'));
+
+                // 2. Extract the date components
+                const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                const weekday = days[date.getDay()];
+                const day = date.getDate();
+                const year = date.getFullYear();
+
+                // 3. Extract and format the time components (12-hour clock)
+                let hours = date.getHours();
+                const minutes = date.getMinutes().toString().padStart(2, '0'); // Ensures "07" instead of "7"
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+
+                hours = hours % 12;
+                hours = hours ? hours : 12; // Converts hour '0' (midnight) to '12'
+
+                // 4. Construct the final string
+                const formattedDate = `${weekday}, ${day} ${year} ${hours}:${minutes} ${ampm}`;
+
+                console.log(formattedDate); 
+                return formattedDate;
+                // Output: Tuesday, 28 2026 9:07 AM
+        }
+
+        async function fatchWeather(){
+            try{
+                const city = document.getElementById("city").value;
+                if(city.length === 0){
+                    document.getElementById('city-error').innerHTML = "Enter City name"
+                    return false;
+                }
+                const response = await fetch(`http://api.weatherapi.com/v1/current.json?key=97534635430a49b2a1324953262804&q=${city}&aqi=no`)
+                
+                const weatherData= await response.json();
+                console.log(weatherData);
+
+                const {current, location} = weatherData;
+
+                const {name, region, country, localtime} = location;
+                
+                const {condition, temp_c, temp_f, wind_kph, wind_mph} = current;
+
+                const {text, icon} =condition;
+
+                // document.getElementById('city-name').innerHTML = weatherData.location.name;
+
+                 const formattedDate = dataformate(localtime)
+
+                document.getElementById('city-name').innerHTML = name;
+                document.getElementById('state').innerHTML = `${region}, ${country}`;
+                document.getElementById('date-time').innerHTML = formattedDate;
+
+                document.getElementById('weather-condition-image').setAttribute("src",`http:${icon}`);
+                document.getElementById('weather-condition-text').innerHTML = text;
+                document.getElementById('temp').innerHTML = `${temp_c}&deg;C | ${temp_f}&deg;F`;
+                document.getElementById('wind-speed').innerHTML = `Wind Speed: ${wind_kph} KMPH | ${wind_mph} MPH`                
+
+            }catch(error){
+                console.log(error);
+            }
+        }
+    </script>
+</body>
+</html>
+
+<!-- http://api.weatherapi.com/v1/current.json?key=97534635430a49b2a1324953262804&q=London&aqi=no -->

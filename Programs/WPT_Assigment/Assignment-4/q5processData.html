@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function fetchData(url, callback) {
+            setTimeout(() => {
+                const isError = false;
+                if (isError) {
+                    callback("unResolved url error", null);
+                } else {
+                    const response = `Response from ${url}`;
+                    callback(null, response);
+                }
+            }, 2000);
+        }
+
+        function processData(data, callback) {
+            setTimeout(() => {
+                const processed = data.toUpperCase() + " - [PROCESSED]";
+                callback(processed);
+            }, 1000);
+        }
+
+        fetchData("http://www", function(error, response) {
+            if (error) {
+                console.error("Fetch Error:", error);
+            } else {
+                console.log("Step 1 (Fetch):", response);
+
+                processData(response, function(processedResult) {
+                    console.log("Step 2 (Process):", processedResult);
+                });
+            }
+        });
+
+
+
+    </script>
+</body>
+</html>
